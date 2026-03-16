@@ -1,0 +1,80 @@
+
+{% extends "base.html" %} <!-- Подключаем твою шапку и футер -->
+{% load static %}
+
+{% block main %}
+<div class="container py-5" style="min-height: 80vh; color: #E6E2D6; font-family: sans-serif;">
+
+
+
+    <h1 class="text-uppercase fw-bold mb-5" style="letter-spacing: 2px;">Ваша корзина</h1>
+
+    {% if cart %}
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle" style="background-color: transparent;">
+                <thead class="text-secondary text-uppercase" style="font-size: 0.8rem; border-bottom: 1px solid #333;">
+                    <tr>
+                        <th scope="col" class="pb-3">Товар</th>
+                        <th scope="col" class="pb-3 text-center">Размер</th>
+                        <th scope="col" class="pb-3 text-center">Кол-во</th>
+                        <th scope="col" class="pb-3 text-end">Цена</th>
+                        <th scope="col" class="pb-3 text-end">Итого</th>
+                        <th scope="col" class="pb-3"></th>
+                    </tr>
+                </thead>
+                <tbody style="border-top: none;">
+                    {% for item in cart %}
+                    {% with product=item.product %}
+                    <tr style="border-bottom: 1px solid #222;">
+                        <td class="py-4">
+                            <div class="d-flex align-items-center">
+                                <img src="{{ product.photo.url }}" alt="{{ product.title }}"
+                                     style="width: 70px; height: 90px; object-fit: cover; border-radius: 4px; margin-right: 20px;">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">{{ product.title }}</h6>
+                                    <small class="text-secondary">Артикул: {{ product.id }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">{{ item.size }}</td>
+                        <td class="text-center">{{ item.quantity }} шт.</td>
+                        <td class="text-end text-nowrap">{{ item.price }} сум.</td>
+                        <td class="text-end text-nowrap fw-bold">{{ item.total_price }} сум.</td>
+                        <td class="text-end">
+                            <!-- Ссылка на удаление (пока заглушка) -->
+                          <a href="{% url 'cart_remove' product.id %}" class="text-decoration-none" style="color: #666; font-size: 1.5rem;">&times;</a>
+
+                        </td>
+                    </tr>
+                    {% endwith %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Итоговый блок -->
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <a href="{% url 'home' %}" class="btn btn-outline-secondary text-uppercase px-4 py-2" style="font-size: 0.8rem; border-color: #444; color: #E6E2D6;">
+                    ← Вернуться в магазин
+                </a>
+            </div>
+            <div class="col-md-6 text-end">
+                <div class="mb-4">
+                    <span class="text-secondary text-uppercase me-3">Общая сумма:</span>
+                    <span class="fs-3 fw-bold" style="color: #E6E2D6;">{{ cart.get_total_price }} сум.</span>
+                </div>
+                <button class="btn btn-lg px-5 py-3 text-uppercase fw-bold"
+                        style="background-color: #E6E2D6; color: #000; border-radius: 0; font-size: 0.9rem;">
+                    Перейти к оформлению заказа
+                </button>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <h3 class="mb-4">Ваша корзина пуста</h3>
+            <a href="{% url 'home' %}" class="btn px-5 py-3" style="background-color: #E6E2D6; color: #000; font-weight: bold; border-radius: 0;">НАЧАТЬ ПОКУПКИ</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock main %}

@@ -1,0 +1,696 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+a {
+    text-decoration: none;
+}
+ul {
+    list-style: none;
+}
+.container {
+    max-width: 1140px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+
+
+.header__nav {
+    background: #212121;
+    padding: 20px 0;
+}
+
+.header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__nav-list {
+    display: flex;
+    gap: 120px;
+}
+
+.header__nav-link {
+    font-family: 'Oxygen';
+    font-weight: 400;
+    font-size: 20px;
+    color: #f0f0f0;    
+}
+
+.header__nav-icons {
+    display: flex;
+    gap: 57px;
+    align-items: center;
+}
+
+.header__nav-count {
+    border-radius: 100%;
+    background:  #a22b4d;
+    width: 17px;
+    height: 17px;
+    font-family: "Oxygen";
+    font-weight: 400;
+    font-size: 14px;
+    color: #c3bdb0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.header__nav-icon {
+    position: relative;
+}
+
+.intro {
+    background: url(../images/azhur.png) no-repeat center /cover;
+    height: 900px;
+    display: flex;
+    align-items: center;
+}
+.intro__title {
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 120%;
+    text-transform: uppercase;
+    color: #f0f0f0;   
+    max-width: 920px;
+    width: 100%;
+    margin-bottom: 80px; 
+}
+
+.intro__links {
+    display: flex;
+    gap: 30px;
+}
+.intro__link {
+    border: 2px solid #c3bdb0;
+    max-width: 255px;
+    width: 100%;
+    height: 86px;
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 20px;
+    color: #f0f0f0;    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 200ms;
+}
+
+.intro__link:hover {
+    background: #212121;
+}
+
+.products__list {
+    transform: translateY(-60px);
+    height: 120px;
+    box-shadow: 0 2px 13px 2px rgba(0, 0, 0, 0.25);
+    background: #dedad1;
+    display: flex;
+    align-items: center;
+    justify-content: center;    
+    gap: 60px;
+}
+
+
+
+.products__list-link {
+    font-family: 'Montserrat';
+    font-weight: 700;
+    font-size: 16px;
+    color: #7c7c7c;    
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+.products__list-link:hover {
+    color: #212121;
+}
+
+.products__list-link::after {
+    content: '';
+    display: block;
+    width: 2px;
+    height: 37px;
+    background: #212121;    
+}
+
+.products__list-link.last::after {
+    display: none;
+}
+
+.products__box {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.products__item {
+    border: 1px solid #212121;
+    max-width: 350px;
+    width: 100%;
+    background: #dedad1; 
+    padding: 100px 20px 20px 20px;
+    position: relative;
+}
+.products__item-like {
+    position: absolute;
+    left: 25px;
+    top: 25px;
+}
+.products__item-picture {
+    display: flex;
+    justify-content: center;
+}
+
+.products__item-name {
+    font-family: 'Montserrat';
+    font-weight: 700;
+    font-size: 20px;
+    color: #313131;    
+    margin-top: 28px;
+    margin-bottom: 9px;
+}
+.products__item-model{
+    font-family: 'Oxygen';
+    font-weight: 400;
+    font-size: 16px;
+    color: #939393;    
+}
+.products__item-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 18px;
+}
+.products__item-price {
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 24px;
+    color: #212121;    
+}
+.products__item-add {
+    border: 2px solid #212121;
+    width: 157px;
+    height: 52px;    
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 16px;
+    color: #212121;   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.products__item.discount::before {
+    content: url(../images/line.svg);
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+.products__item.discount::after {
+    content: '40%';
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 20px;
+    color: #f0f0f0;    
+    position: absolute;
+    top: 40px;
+    right: 20px;
+}
+
+.info {
+    margin: 180px 0;
+}
+.info__title {
+    font-family: 'Montserrat';
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 120%;
+    text-transform: uppercase;
+    color: #212121;    
+}
+.info__text {
+    font-family: 'Oxygen';
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 120%;
+    color: #212121;    
+    margin-top: 44px;
+    margin-bottom: 95px;
+}
+
+.info__box-left {
+    max-width: 540px;
+    width: 100%;
+}
+.info__box-right {
+    max-width: 540px;
+    width: 100%;
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+}
+.info__box-img {
+    width: 100%;
+}
+.info__box {
+    display: flex;
+    gap: 30px;
+}
+
+.footer {
+    background: #141510;
+    padding-top: 80px;
+    padding-bottom: 166px;
+}
+.footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.footer__top-link {
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 20px;
+    color: #f0f0f0;    
+}
+
+.footer__top-field {
+    max-width: 545px;
+    width: 100%;
+    position: relative;
+}
+
+.footer__top-field-input {
+    border: 1px solid #dedad1;
+    height: 76px;
+    background: #20211b;    
+    outline: none;
+    width: 100%;
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 20px;
+    color: #dedad1;    
+    padding: 0 90px 0 20px;
+}
+
+.footer__top-field-icon {
+    position: absolute;
+    top: 17px;
+    right: 24px;
+    
+}
+
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 140px;
+}
+
+.footer__bottom-title {
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 20px;
+    color: #dedad1;    
+    margin-bottom: 20px;
+}
+
+.body
+
+.footer__bottom-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer__bottom-link {
+    font-family: 'Oxygen';
+    font-weight: 700;
+    font-size: 16px;
+    color: #dedad1;   
+    opacity: 0.5; 
+}
+.footer__bottom-link:hover {
+    opacity: 1;
+}
+
+
+.products__list {
+    display: flex;
+    flex-wrap:   wrap;
+    gap: 30px;
+}
+
+.products__item {
+    width: 300px;
+
+}
+
+.products_list {
+  display: flex;
+  justify-content: center; /* выравнивание по центру */
+  flex-wrap: wrap;         /* перенос на новую строку */
+
+  gap: 30px;               /* отступы между карточками */
+  padding: 0;
+  margin: 0 auto;
+}
+
+.products__item-name {
+    min-height: 3em; /* Резервирует место под 2 строки текста */
+    display: flex;
+    align-items: center; /* Центрирует текст, если он в одну строку */
+}
+
+
+.list_cards {
+  flex: 0 0 300px;         /* фиксированная ширина карточки, можно подкорректировать */
+  box-sizing: border-box;
+
+}
+
+.products__item-img {
+    width: 100%;          /* подстраиваем под карточку */
+    max-width: 400px;     /* максимальная ширина карточки */
+    height: 300px;        /* желаемая высота карточки */
+    object-fit: cover;    /* обрезает лишнее, сохраняет пропорции */
+    display: block;       /* убираем лишние отступы */
+    border-radius: 8px;   /* немного скругляем углы */
+
+}
+
+
+body {
+    background: #c3bdb0;
+}
+
+/* Выбираем саму карточку */
+.products__item {
+    background-color: #1a1a1a; /* Темный фон */
+    color: #ffffff;            /* Белый текст, чтобы его было видно */
+    padding: 20px;             /* Внутренние отступы, если их нет */
+    border-radius: 8px;        /* Скругление углов (по желанию) */
+}
+
+/* Настраиваем цвет заголовка отдельно, если нужно */
+.products__item-name {
+    color: #f0f0f0;
+}
+
+/* Настраиваем описание модели */
+.products__item-model {
+    color: #aaaaaa;
+}
+
+/* Делаем цену белой */
+.products__item-price {
+    color: #ffffff;
+}
+
+/* Настраиваем ссылку (кнопку) ADD TO CART */
+.products__item-add {
+    color: #ffffff;         /* Цвет текста */
+    text-decoration: none;  /* Убираем подчеркивание */
+    border: 1px solid #ffffff; /* Добавим рамку, чтобы кнопка выделялась */
+    padding: 5px 10px;
+    transition: 0.3s;
+}
+
+/* Эффект при наведении на кнопку */
+.products__item-add:hover {
+    background-color: #ffffff;
+    color: #1a1a1a; /* Текст становится темным при наведении */
+}
+
+
+/* Контейнер для карточек */
+.products_list {
+    display: flex;
+    flex-wrap: wrap;      /* Позволяет карточкам переноситься */
+    gap: 20px;            /* Расстояние между карточками */
+    justify-content: flex-start; /* Выравнивание по левому краю */
+}
+
+/* Обертка карточки (судя по HTML — это .list_cards) */
+.list_cards {
+    /* Рассчитываем ширину: 33.333% минус поправка на gap */
+    flex: 0 0 calc((100% - 40px) / 3);
+    box-sizing: border-box;
+}
+
+/* Сама карточка внутри обертки */
+.products__item {
+    height: 100%;        /* Чтобы все карточки были одной высоты */
+    display: flex;
+    flex-direction: column;
+    background-color: #1a1a1a; /* Ваш темный фон */
+    padding: 15px;
+    border-radius: 8px;
+}
+
+/* Картинка внутри карточки */
+.products__item-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.products_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Оставляем тот же отступ, что был изначально */
+    max-width: 1000px; /* Ширина, при которой 3 карточки будут стоять плотно */
+    margin: 0 auto;    /* Центрируем весь блок на странице */
+    justify-content: flex-start; /* Карточки будут прижаты друг к другу */
+}
+
+.products_list {
+    margin-top: 50px; /* Регулируйте это число (больше/меньше), чтобы найти идеальное расстояние */
+
+    /* Остальные ваши свойства */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1000px;
+    margin-left: auto;  /* Чтобы центрирование сохранилось, если используете margin-top */
+    margin-right: auto;
+}
+
+/* Обертка картинки */
+.products__item-picture {
+    width: 100%;
+    height: 300px; /* Установи высоту, которая тебе нравится */
+    overflow: hidden;
+    border-radius: 4px; /* Если нужно скругление внутри */
+    margin-bottom: 15px;
+}
+
+/* Сама картинка */
+.products__item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ключевое свойство: картинка заполнит блок, не растягиваясь */
+    object-position: center; /* Центрирует изображение */
+}
+
+.products__item {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Чтобы все карточки в ряду были одной высоты */
+    padding: 20px;
+    background-color: #1a1a1a;
+}
+
+/* Блок с ценой и кнопкой */
+.products__item-info {
+    margin-top: auto; /* Выталкивает этот блок в самый низ карточки */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.products_list {
+    /* Выходим из styles и заходим в images */
+    background-image: url('blackbg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Это создаст крутой эффект: фон стоит, а карточки плывут */
+
+    padding: 60px 0; /* Отступы внутри, чтобы фон было видно сверху и снизу */
+    margin-top: 0;   /* Убери margin, чтобы не было белой полосы между баннером и карточками */
+}
+
+/* 1. Этот блок растянет фото на всю ширину экрана */
+.products-wrapper {
+    width: 100%;
+    background-image: url('../images/blackbg.png'); /* Путь к твоему фону */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Фото будет стоять на месте при скролле */
+    padding: 80px 0;             /* Отступы сверху и снизу, чтобы фон «дышал» */
+}
+
+/* 2. Твой существующий список (адаптируем его) */
+.products_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;            /* Расстояние между карточками */
+    max-width: 1200px;    /* Ограничиваем ширину контента */
+    margin: 0 auto;       /* Центрируем список карточек внутри фона */
+    background: transparent; /* Убеждаемся, что сам список прозрачный */
+}
+
+/* 3. Фикс для высоты (чтобы карточка с белой футболкой не была короче) */
+.list_cards {
+    flex: 0 0 calc((100% - 60px) / 3); /* 3 в ряд с учетом gap */
+    display: flex; /* Важно: заставляет внутренний .products__item тянуться */
+}
+
+.products_item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.8); /* Полупрозрачный, чтобы фон чуть просвечивал */
+    backdrop-filter: blur(10px);          /* Красивое размытие */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Чтобы кнопка всегда была внизу */
+.products__item-info {
+    margin-top: auto;
+    padding-top: 20px;
+}
+.intro {
+    /* Вот здесь прописан путь к твоему фото с логотипом */
+    background-color: #f0f0f0
+    background-size: cover;
+    background-position: center;
+    height: 100vh; /* Или другая высота */
+}
+
+
+.products__list-link {
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+
+}
+
+.products__list-link:hover {
+
+    color: #888 !important; /* Цвет при наведении */
+
+}
+
+
+/* Линии-разделители между пунктами */
+.categories-filter .text-secondary {
+    font-weight: 100;
+    opacity: 0.5;
+
+}
+
+.products__item {
+    background-color: #E6E2D6; /* Тот самый цвет из блока категорий */
+
+}
+
+.products__item-name,
+.products__item-price,
+.products__item-add,
+.products__item-model {
+    color: #1c1c1c; /* Или любой другой темный цвет */
+}
+
+.header {
+    background-color: #000; /* или black */
+    width: 100%;
+}
+
+/* Красим саму шапку */
+.header {
+    background-color: #E6E2D6 !important; /* Тот самый бежевый цвет */
+    border-bottom: 1px solid rgba(0,0,0,0.1); /* Тонкая линия снизу для разделения */
+}
+
+/* Красим логотип в черный */
+.header .logo {
+    color: #000 !important;
+}
+
+/* Красим ссылки навигации (Мужское, Женское, Все), если они в шапке */
+.header__nav-link, .header a {
+    color: #000 !important;
+}
+
+/* Красим иконки (профиль, сердце, корзина) */
+.header__nav-icon svg,
+.header__nav-icon img {
+    filter: invert(1); /* Инвертирует белый цвет иконок в черный */
+}
+
+/* Если у тебя иконки — это SVG внутри кода, можно так: */
+.header__nav-icon {
+    color: #000 !important;
+}
+
+
+/* Красим логотип и любые ссылки в шапке в черный */
+.header .logo,
+.header a,
+.header__nav-icon {
+    color: #000 !important;
+}
+
+/* Инвертируем иконки-картинки (cart.svg, heart.svg) из белого в черный */
+.header__nav-icons img,
+.header__nav-icons svg {
+    filter: brightness(0); /* Делает любой цвет абсолютно черным */
+}
+
+/* Красим текст "Здравствуйте, ..." и ссылки логина */
+.navbar-nav .nav-link {
+    color: #000 !important;
+}
+
+/* Красим фон всей полосы навигации */
+header.header, .header__nav {
+    background-color: #E6E2D6 !important;
+    width: 100%;
+}
+
+/* Делаем логотип черным */
+.logo, .header__container a {
+    color: #000 !important;
+}
+
+/* Делаем иконки (профиль, сердце, корзина) черными */
+.header__nav-icon img,
+.header__nav-icon svg {
+    filter: brightness(0) !important; /* Это сделает белые иконки абсолютно черными */
+}
+
+/* Красим ссылки "Мужское", "Женское", "Все" */
+.gender-filter a, .header__nav-list a {
+    color: #000 !important;
+}
+
+.info__title {
+    color: #E6E2D6 !important
+}
+
+.info__text{
+    color: #E6E2D6 !important
+}

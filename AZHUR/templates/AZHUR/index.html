@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %} {% load humanize %}
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZHUR</title>
+    <link rel="stylesheet" href="{% static 'AZHUR/styles/font.css' %}">
+    <link rel="stylesheet" href="{% static 'AZHUR/styles/style.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+
+</head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+{% load static %}
+<body class="bg-black">
+
+<header class="header">
+    <nav class="header__nav">
+        <div class="container">
+            <div class="header__container d-flex justify-content-between align-items-center py-3">
+              <a href="{% url 'home' %}" class="logo  text-decoration-none fw-bold fs-2">AZHUR
+              </a>
+
+<!--                    <img src="{% static 'AZHUR/images/logo.svg' %}" alt="AZHUR">-->
+<!--                </a>-->
+                <ul class="header__nav-list d-flex list-unstyled m-0 gap-4">
+<!--                    <li><a href="#" class="header__nav-link text-white text-decoration-none">HOME PAGE</a></li>-->
+<!--                    <li><a href="#" class="header__nav-link text-white text-decoration-none">SHOP</a></li>-->
+<!--                    <li><a href="#" class="header__nav-link text-white text-decoration-none">BLOG</a></li>-->
+
+
+                </ul>
+                <div class="header__nav-icons d-flex gap-3 align-items-center">
+
+                    <a href="{% url 'login' %}" class="header__nav-icon text-white">
+                        <svg xmlns="http://www.w3.org" width="26" height="26" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+                          <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+                        </svg>
+                    </a>
+
+<!--                    serdce-->
+                    <a href="#" class="header__nav-icon">
+                        <img src="{% static 'AZHUR/images/heart.svg' %}" alt="Wishlist">
+                    </a>
+
+<!--                    <korzina-->
+                    <a href="{% url 'cart_detail' %}" class="header__nav-icon position-relative">
+                        <img src="{% static 'AZHUR/images/cart.svg' %}" alt="Cart">
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="main">
+    <div class="gender-filter py-2" style="background:#E6E2D6;">
+        <div class="container text-center">
+<!--            gernderman-->
+            <a href="{% url 'home' %}?gender=men" class="mx-3 text-dark {% if current_gender == 'men' %}fw-bold{% endif %}">
+                Мужское
+            </a>
+
+<!--            gernderwomen-->
+            <a href="{% url 'home' %}?gender=women" class="mx-3 text-dark {% if current_gender == 'women' %}fw-bold{% endif %}">
+                Женское
+            </a>
+
+
+            <a href="{% url 'home' %}" class="mx-3 text-dark">Все</a>
+        </div>
+    </div>
+
+
+
+
+    <section class="intro">
+        <div class="container">
+<!--            <h1 class="intro__title">With us you will always find clothing that matches your style and mood.</h1>-->
+            <div class="intro__links">
+<!--                <a href="#" class="intro__link">DISCOVER</a>-->
+<!--                <a href="#" class="intro__link">SUPPORT HELP</a>-->
+            </div>
+        </div>
+    </section>
+    {% load static %}
+
+    {% load static %}
+
+
+
+
+
+    <div class="gender-filter py-2" style="background:#E6E2D6;">
+        <div class="container text-center">
+
+            <a href="?gender=men" class="mx-3 text-dark fw-bold text-decoration-none">
+                Мужское
+            </a>
+
+            <a href="?gender=women" class="mx-3 text-dark fw-bold text-decoration-none">
+                Женское
+            </a>
+
+            <a href="?" class="mx-3 text-dark text-decoration-none">
+                Все
+            </a>
+
+        </div>
+    </div>
+
+    <div class="category-wrapper py-3" style="background-color: #E6E2D6; width: 100%;">
+        <div class="container">
+            <ul class="products__list d-flex justify-content-center align-items-center list-unstyled m-0 gap-4">
+
+                {% for cat in cats %}
+                <li><a href="{% url 'category' cat.id %}" class="products__list-link text-dark text-decoration-none fw-bold">{{ cat.title }}</a></li>
+
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+
+
+<div class="products-wrapper"> <!-- Новый блок для фона на всю ширину -->
+    <div class="products_list">
+        {% for content in contents %}
+            <div class="products_list">
+
+                <div class="list_cards">
+                    <div class="products__item">
+                        <img src="images/like.svg" alt="" class="products__item-like">
+                        <div class="products__item-picture">
+                            <a href="{% url 'product_detail' content.pk %}">
+                                <img src="{{ content.photo.url }}" alt="" class="products__item-img">
+                            </a>
+                        </div>
+                        <h2 class="products__item-name">{{ content.title }}</h2>
+
+                        <div class="products__item-info">
+                            <span class="products__item-price">{{ content.price }}</span>
+                            <form action="{% url 'cart_add' content.id %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <!-- Если хочешь добавить размер по умолчанию, например 'M' -->
+                                <input type="hidden" name="size" value="M">
+
+                                <button type="submit" class="products__item-add" style="border:none; background:none; cursor:pointer;">
+                                    В КОРЗИНУ
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+    <section class="info bg-black ">
+        <div class="container bg-black">
+            <h2 class="info__title ">Наша продукция проходит строгий контроль качества на каждом этапе производства.</h2>
+            <p class="info__text">Мы уделяем особое внимание качеству каждого товара в нашем магазине.
+                Мы используем только тщательно отобранные материалы, которые обеспечивают долговечность и комфорт при ношении.
+                Каждая деталь — от швов до фурнитуры — тщательно проверяется, чтобы вы получили изделие,
+                которое прослужит долго и будет продолжать радовать вас своим внешним видом и комфортом.</p>
+            <div class="info__box">
+                <div class="info__box-left">
+                    <img src="images/info1.jpg" alt="" class="info__box-img">
+                </div>
+                <div class="info__box-right">
+                    <img src="images/info2.jpg" alt="" class="info__box-img">
+                    <img src="images/info3.jpg" alt="" class="info__box-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+</main>
+<footer class="footer">
+    <div class="container">
+        <div class="footer__top">
+            <a href="#" class="footer__top-link">NEWSLETTER</a>
+            <div class="footer__top-field">
+                <input placeholder="Enter your email" type="text" class="footer__top-field-input">
+                <img src="images/mail.svg" alt="" class="footer__top-field-icon">
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="footer__bottom-item">
+                <h2 class="footer__bottom-title">ABOUT US</h2>
+                <ul class="footer__bottom-list">
+                    <li><a href="#" class="footer__bottom-link">About us</a></li>
+                    <li><a href="#" class="footer__bottom-link">Privacy</a></li>
+                    <li><a href="#" class="footer__bottom-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer__bottom-item">
+                <h2 class="footer__bottom-title">CUSTOME CARE</h2>
+                <ul class="footer__bottom-list">
+                    <li><a href="#" class="footer__bottom-link">FAQ</a></li>
+                    <li><a href="#" class="footer__bottom-link">Delivery info</a></li>
+                    <li><a href="#" class="footer__bottom-link">Payment</a></li>
+                </ul>
+            </div>
+            <div class="footer__bottom-item">
+                <h2 class="footer__bottom-title">CONTACT</h2>
+                <ul class="footer__bottom-list">
+                    <li><a href="#" class="footer__bottom-link">inst: azhur_uz</a></li>
+
+
+                    <li><a href="#" class="footer__bottom-link">+998 90 066 22 05</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</html>
