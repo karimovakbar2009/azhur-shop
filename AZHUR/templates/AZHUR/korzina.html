@@ -1,80 +1,200 @@
-
-{% extends "base.html" %} <!-- Подключаем твою шапку и футер -->
+{% extends "base.html" %}
 {% load static %}
 
 {% block main %}
-<div class="container py-5" style="min-height: 80vh; color: #E6E2D6; font-family: sans-serif;">
+<style>
+* { box-sizing: border-box; }
+.cart-wrap {
+    background: #0a0a0a;
+    color: #E6E2D6;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.cart-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    color: #E6E2D6;
+}
+.cart-header {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr 1fr 32px;
+    gap: 12px;
+    padding: 0 0 12px 0;
+    border-bottom: 0.5px solid #222;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #555;
+}
+.cart-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr 1fr 32px;
+    gap: 12px;
+    align-items: center;
+    padding: 20px 8px;
+    border-bottom: 0.5px solid #1a1a1a;
+    transition: background 0.2s;
+    border-radius: 8px;
+}
+.cart-row:hover { background: #0f0f0f; }
+.product-cell { display: flex; align-items: center; gap: 16px; }
+.product-cell img {
+    width: 64px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+.product-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #E6E2D6;
+    margin-bottom: 4px;
+}
+.product-sku { font-size: 0.75rem; color: #444; }
+.size-badge {
+    display: inline-block;
+    border: 0.5px solid #333;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: #E6E2D6;
+    border-radius: 4px;
+}
+.cell-center { text-align: center; font-size: 0.9rem; }
+.cell-right { text-align: right; font-size: 0.9rem; }
+.cell-total { text-align: right; font-size: 0.95rem; font-weight: 700; }
+.remove-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0.5px solid #222;
+    background: transparent;
+    color: #444;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: 0.2s;
+    text-decoration: none;
+}
+.remove-btn:hover { border-color: #E6E2D6; color: #E6E2D6; }
+.cart-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 0.5px solid #222;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.back-btn {
+    border: 1px solid #333;
+    background: transparent;
+    color: #777;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+    display: inline-block;
+}
+.back-btn:hover { border-color: #E6E2D6; color: #E6E2D6; }
+.summary { text-align: right; }
+.summary-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #555;
+    margin-bottom: 8px;
+}
+.summary-total {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #E6E2D6;
+    margin-bottom: 16px;
+}
+.checkout-btn {
+    background: #E6E2D6;
+    color: #000;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.checkout-btn:hover { background: #fff; }
+.empty-wrap {
+    text-align: center;
+    padding: 5rem 0;
+}
+.empty-wrap h3 {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #555;
+}
+</style>
 
-
-
-    <h1 class="text-uppercase fw-bold mb-5" style="letter-spacing: 2px;">Ваша корзина</h1>
+<div class="cart-wrap">
+    <h1 class="cart-title">Ваша корзина</h1>
 
     {% if cart %}
-        <div class="table-responsive">
-            <table class="table table-dark table-hover align-middle" style="background-color: transparent;">
-                <thead class="text-secondary text-uppercase" style="font-size: 0.8rem; border-bottom: 1px solid #333;">
-                    <tr>
-                        <th scope="col" class="pb-3">Товар</th>
-                        <th scope="col" class="pb-3 text-center">Размер</th>
-                        <th scope="col" class="pb-3 text-center">Кол-во</th>
-                        <th scope="col" class="pb-3 text-end">Цена</th>
-                        <th scope="col" class="pb-3 text-end">Итого</th>
-                        <th scope="col" class="pb-3"></th>
-                    </tr>
-                </thead>
-                <tbody style="border-top: none;">
-                    {% for item in cart %}
-                    {% with product=item.product %}
-                    <tr style="border-bottom: 1px solid #222;">
-                        <td class="py-4">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ product.photo.url }}" alt="{{ product.title }}"
-                                     style="width: 70px; height: 90px; object-fit: cover; border-radius: 4px; margin-right: 20px;">
-                                <div>
-                                    <h6 class="mb-0 fw-bold">{{ product.title }}</h6>
-                                    <small class="text-secondary">Артикул: {{ product.id }}</small>
-                                </div>
-                            </div>
-                        </td>
-                        <td class="text-center">{{ item.size }}</td>
-                        <td class="text-center">{{ item.quantity }} шт.</td>
-                        <td class="text-end text-nowrap">{{ item.price }} сум.</td>
-                        <td class="text-end text-nowrap fw-bold">{{ item.total_price }} сум.</td>
-                        <td class="text-end">
-                            <!-- Ссылка на удаление (пока заглушка) -->
-                          <a href="{% url 'cart_remove' product.id %}" class="text-decoration-none" style="color: #666; font-size: 1.5rem;">&times;</a>
-
-                        </td>
-                    </tr>
-                    {% endwith %}
-                    {% endfor %}
-                </tbody>
-            </table>
+        <div class="cart-header">
+            <span>Товар</span>
+            <span style="text-align:center">Размер</span>
+            <span style="text-align:center">Кол-во</span>
+            <span style="text-align:right">Цена</span>
+            <span style="text-align:right">Итого</span>
+            <span></span>
         </div>
 
-        <!-- Итоговый блок -->
-        <div class="row mt-5">
-            <div class="col-md-6">
-                <a href="{% url 'home' %}" class="btn btn-outline-secondary text-uppercase px-4 py-2" style="font-size: 0.8rem; border-color: #444; color: #E6E2D6;">
-                    ← Вернуться в магазин
-                </a>
-            </div>
-            <div class="col-md-6 text-end">
-                <div class="mb-4">
-                    <span class="text-secondary text-uppercase me-3">Общая сумма:</span>
-                    <span class="fs-3 fw-bold" style="color: #E6E2D6;">{{ cart.get_total_price }} сум.</span>
+        {% for item in cart %}
+        {% with product=item.product %}
+        <div class="cart-row">
+            <div class="product-cell">
+                <img src="{{ product.photo.url }}" alt="{{ product.title }}">
+                <div>
+                    <div class="product-name">{{ product.title }}</div>
+                    <div class="product-sku">Артикул: {{ product.id }}</div>
                 </div>
-                <button class="btn btn-lg px-5 py-3 text-uppercase fw-bold"
-                        style="background-color: #E6E2D6; color: #000; border-radius: 0; font-size: 0.9rem;">
-                    Перейти к оформлению заказа
-                </button>
+            </div>
+            <div class="cell-center"><span class="size-badge">{{ item.size }}</span></div>
+            <div class="cell-center">{{ item.quantity }} шт.</div>
+            <div class="cell-right" style="color:#777">{{ item.price }} сум.</div>
+            <div class="cell-total">{{ item.total_price }} сум.</div>
+            <a href="{% url 'cart_remove' product.id %}" class="remove-btn">&times;</a>
+        </div>
+        {% endwith %}
+        {% endfor %}
+
+        <div class="cart-footer">
+            <a href="{% url 'home' %}" class="back-btn">← Вернуться в магазин</a>
+            <div class="summary">
+                <div class="summary-label">Общая сумма</div>
+                <div class="summary-total">{{ cart.get_total_price }} сум.</div>
+                <button class="checkout-btn">Перейти к оформлению</button>
             </div>
         </div>
+
     {% else %}
-        <div class="text-center py-5">
-            <h3 class="mb-4">Ваша корзина пуста</h3>
-            <a href="{% url 'home' %}" class="btn px-5 py-3" style="background-color: #E6E2D6; color: #000; font-weight: bold; border-radius: 0;">НАЧАТЬ ПОКУПКИ</a>
+        <div class="empty-wrap">
+            <h3>Ваша корзина пуста</h3>
+            <a href="{% url 'home' %}" class="checkout-btn" style="text-decoration:none">Начать покупки</a>
         </div>
     {% endif %}
 </div>
+
 {% endblock main %}
