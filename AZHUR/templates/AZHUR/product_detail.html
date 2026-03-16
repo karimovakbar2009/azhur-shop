@@ -169,7 +169,7 @@
                     <!-- mb-4 создаст отступ СНИЗУ до большой кнопки заказа -->
                     <div class="d-flex flex-wrap gap-3 mt-2 mb-4">
                         {% for size in content.sizes.all %}
-                            <div class="size-box">{{ size.name }}</div>
+                            <div class="size-box" data-size="{{ size.name }}">{{ size.name }}</div>
                         {% empty %}
                             <span class="text">Размеры не указаны</span>
                         {% endfor %}
@@ -195,7 +195,7 @@
                     /* Добавим стиль для выбранного размера */
                     .size-box.active {
                         background-color: #E6E2D6;
-                        color: #E6E2D6;
+                        color: #000;
 
                     .sizes-section span {
                         color: #E6E2D6 !important; /* Замени #fff на любой нужный цвет */
@@ -223,7 +223,16 @@
         </div>
     </div>
 <script>
-
+document.querySelectorAll('.size-box').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Убираем active со всех кнопок
+            document.querySelectorAll('.size-box').forEach(b => b.classList.remove('active'));
+            // Ставим active на нажатую
+            this.classList.add('active');
+            // Передаём размер в скрытое поле формы
+            document.getElementById('selected_size').value = this.dataset.size;
+        });
+    });
 </script>
 
 

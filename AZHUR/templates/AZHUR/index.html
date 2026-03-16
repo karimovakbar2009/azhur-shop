@@ -148,7 +148,7 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="quantity" value="1">
                                 <!-- Если хочешь добавить размер по умолчанию, например 'M' -->
-                                <input type="hidden" name="size" value="M">
+                                <input type="hidden" name="size" id="selected-size" value="M">
 
                                 <button type="submit" class="products__item-add" style="border:none; background:none; cursor:pointer;">
                                     В КОРЗИНУ

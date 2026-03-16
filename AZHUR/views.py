@@ -5,7 +5,10 @@ from django.contrib.auth.views import LoginView
 from django.shortcuts import render, redirect
 from .models import Category, Content, Profile
 from .forms import LoginUserForm, RegisterUserForm
-
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
+from AZHUR.models import Content
+from .cart import Cart
 
 # class ContentListView(ListView):
 #     model = Content
@@ -99,10 +102,7 @@ def register_user_view(request):
         return redirect('home')
 
 
-from django.shortcuts import render, redirect, get_object_or_404
-from django.views.decorators.http import require_POST
-from AZHUR.models import Content
-from .cart import Cart
+
 
 
 @require_POST
